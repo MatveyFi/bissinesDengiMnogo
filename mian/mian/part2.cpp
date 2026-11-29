@@ -25,17 +25,20 @@ void playBlackjack() {
 		}
 
 		cout << "1 - Взять кврту, 2 - Хватит.";
-		int choise;
+		string choise;
 		cin >> choise;
-		if (choise == 1) {
+		if (choise == "1") {
 			playerHand[playercout++] = drawCard(deck, deckIndex);
 		}
-		else if (choise == 2) {
+		else if (choise == "2") {
 			break;
+		}
+		else {
+			cout << "ты ебень";
 		}
 	}
 int playerScore = calculateScore(playerHand, playercout);
-if (playerScore >= 21) {
+if (playerScore > 21) {
 	printHand("Игрок", playerHand, playercout, false);
 	cout << "Перебор! Вы проиграли." << endl ;
 	return;
