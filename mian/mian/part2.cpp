@@ -10,7 +10,7 @@ void playBlackjack() {
 	int playercout = 0;
 	Card dealerHand[12];
 	int dealerCout = 0;
-	initAndShuffleDeck(deck);
+	createDeck(deck);
 	playerHand[playercout++] = drawCard(deck, deckIndex);
 	dealerHand[dealerCout++] = drawCard(deck, deckIndex);
 	playerHand[playercout++] = drawCard(deck, deckIndex);
@@ -30,12 +30,39 @@ void playBlackjack() {
 		if (choise == 1) {
 			playerHand[playercout++] = drawCard(deck, deckIndex);
 		}
-		else if (choise == 2) 
+		else if (choise == 2) {
 			break;
 		}
-
-
 	}
+int playerScore = calculateScore(playerHand, playercout);
+if (playerScore >= 21) {
+	printHand("Игрок", playerHand, playercout, false);
+	cout << "Перебор! Вы проиграли." << endl ;
+	return;
+}
+
+while (calculateScore(dealerHand, dealerCout) < 17) {
+	dealerHand[dealerCout++] = drawCard(deck, deckIndex);
+}
+
+int dealerScore = calculateScore(dealerHand, dealerCout);
+
+printHand("Дилер", dealerHand, dealerCout, false);
+printHand("Игрок", playerHand, playercout, false);
+
+if (dealerScore > 21) {
+	cout << "У диллера перебор! вы победили!" << endl;
+}
+else if (playerScore > dealerScore) {
+	cout << "Вы победили!" << endl;
+}
+else if (dealerScore > playerScore) {
+	cout << "Победа диллера!" << endl;
+}
+else
+{
+	cout << "Ничья!";
+}
 
 
 }
