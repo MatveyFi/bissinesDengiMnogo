@@ -7,7 +7,7 @@ using namespace std;
 void createDeck(Card deck[]) {
   string mast[] = { "Черви", "Бубны", "Крести", "Пики" };
   string ranks[] = { "2", "3", "4", "5", "6", "7", "8", "9", "10", "Валет", "Дама", "Король", "Туз" };
-  int values[] = { 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11 };
+  int values[] =    { 2,   3,   4,   5,   6,   7,   8,   9,   10,    10,      10,     10,      11 };
 
   int index = 0;
 
@@ -19,4 +19,48 @@ void createDeck(Card deck[]) {
       index++;
     }
   }
+
+  for (int i = 0; i < 52; i++) {
+    int randomIndex = rand() % 52; // Случайное число от 0 до 51
+    Card temp = deck[i];           // Прячем текущую карту во временную переменную
+    deck[i] = deck[randomIndex];   // Ставим на её место случайную карту
+    deck[randomIndex] = temp;      // Возвращаем спрятанную карту на место случайной
+  }\
+}
+
+int calculateScore(Card hand[], int CardCount) {
+  int score = 0;
+  int aces = 0;
+
+  for (int i = 0; i < CardCount; i++) {
+    score += hand[i].value;
+    if (hand[i].rank == "Туз")
+      aces++;
+  }
+
+  while (score > 21 && aces > 0) {
+    score -= 10;
+    aces--;
+  }
+  
+  return score;
+}
+
+void printHand(string owner, Card hand[], int cardCount, bool hideFirst) {
+  cout << owner << ": ";
+
+  for (int i = 0; i < cardCount; i++) {
+    if (i == 0 && hideFirst) {
+      cout << "[Скрытая карта] ";
+    }
+    else {
+      cout << "[" << hand[i].rank << " " << hand[i].mast << "] ";
+    }
+  }
+
+  // Показываем сумму очков, только если карты не скрыты
+  if (!hideFirst) {
+    cout << "(Очки: " << calculateScore(hand, cardCount) << ")";
+  }
+  cout << endl;
 }
