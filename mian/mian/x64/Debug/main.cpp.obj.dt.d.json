@@ -127,7 +127,8 @@
             "d:\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\ctype.h",
             "d:\\visualstudoi\\poduct\\vc\\tools\\msvc\\14.51.36231\\include\\clocale",
             "d:\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\locale.h",
-            "d:\\visualstudoi\\poduct\\vc\\tools\\msvc\\14.51.36231\\include\\ostream"
+            "d:\\visualstudoi\\poduct\\vc\\tools\\msvc\\14.51.36231\\include\\ostream",
+            "d:\\visualstudoi\\poduct\\vc\\tools\\msvc\\14.51.36231\\include\\string"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
