@@ -138,7 +138,7 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
   </ItemDefinitionGroup>
-  <ItemGroup>
+   <ItemGroup>
     <ClCompile Include="deck.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="part2.cpp" />
@@ -148,7 +148,3 @@
     <ClInclude Include="deck.h" />
     <ClInclude Include="Header.h" />
   </ItemGroup>
-  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <ImportGroup Label="ExtensionTargets">
-  </ImportGroup>
-</Project>

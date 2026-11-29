@@ -25,7 +25,7 @@ void createDeck(Card deck[]) {
     Card temp = deck[i];           // Прячем текущую карту во временную переменную
     deck[i] = deck[randomIndex];   // Ставим на её место случайную карту
     deck[randomIndex] = temp;      // Возвращаем спрятанную карту на место случайной
-  }\
+  }
 }
 
 int calculateScore(Card hand[], int CardCount) {
@@ -45,6 +45,13 @@ int calculateScore(Card hand[], int CardCount) {
   
   return score;
 }
+
+Card drawCard(Card deck[], int& deckIndex) {
+  Card c = deck[deckIndex]; // Берём карту, на которую сейчас указывает счётчик
+  deckIndex++;              // Сдвигаем счётчик на следующую карту
+  return c;                 // Возвращаем взятую карту в игру
+}
+
 
 void printHand(string owner, Card hand[], int cardCount, bool hideFirst) {
   cout << owner << ": ";
