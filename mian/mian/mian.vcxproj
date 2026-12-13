@@ -140,12 +140,14 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="deck.cpp" />
+    <ClCompile Include="drill.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="part2.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="blackjack.h" />
     <ClInclude Include="deck.h" />
+    <ClInclude Include="drill.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

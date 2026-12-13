@@ -5,8 +5,8 @@
 using namespace std;
 
 void createDeck(Card deck[]) {
-  string mast[] = { "Черви", "Бубны", "Крести", "Пики" };
-  string ranks[] = { "2", "3", "4", "5", "6", "7", "8", "9", "10", "Валет", "Дама", "Король", "Туз" };
+  string mast[] = { "�����", "�����", "������", "����" };
+  string ranks[] = { "2", "3", "4", "5", "6", "7", "8", "9", "10", "�����", "����", "������", "���" };
   int values[] =    { 2,   3,   4,   5,   6,   7,   8,   9,   10,    10,      10,     10,      11 };
 
   int index = 0;
@@ -21,10 +21,10 @@ void createDeck(Card deck[]) {
   }
 
   for (int i = 0; i < 52; i++) {
-    int randomIndex = rand() % 52; // Случайное число от 0 до 51
-    Card temp = deck[i];           // Прячем текущую карту во временную переменную
-    deck[i] = deck[randomIndex];   // Ставим на её место случайную карту
-    deck[randomIndex] = temp;      // Возвращаем спрятанную карту на место случайной
+    int randomIndex = rand() % 52;
+    Card temp = deck[i];           
+    deck[i] = deck[randomIndex];   
+    deck[randomIndex] = temp;   
   }
 }
 
@@ -34,7 +34,7 @@ int calculateScore(Card hand[], int CardCount) {
 
   for (int i = 0; i < CardCount; i++) {
     score += hand[i].value;
-    if (hand[i].rank == "Туз")
+    if (hand[i].rank == "���")
       aces++;
   }
 
@@ -47,9 +47,9 @@ int calculateScore(Card hand[], int CardCount) {
 }
 
 Card drawCard(Card deck[], int& deckIndex) {
-  Card c = deck[deckIndex]; // Берём карту, на которую сейчас указывает счётчик
-  deckIndex++;              // Сдвигаем счётчик на следующую карту
-  return c;                 // Возвращаем взятую карту в игру
+  Card c = deck[deckIndex]; 
+  deckIndex++;              
+  return c;      
 }
 
 
@@ -58,16 +58,15 @@ void printHand(string owner, Card hand[], int cardCount, bool hideFirst) {
 
   for (int i = 0; i < cardCount; i++) {
     if (i == 0 && hideFirst) {
-      cout << "[Скрытая карта] ";
+      cout << "[������� �����] ";
     }
     else {
       cout << "[" << hand[i].rank << " " << hand[i].mast << "] ";
     }
   }
 
-  // Показываем сумму очков, только если карты не скрыты
   if (!hideFirst) {
-    cout << "(Очки: " << calculateScore(hand, cardCount) << ")";
+    cout << "(����: " << calculateScore(hand, cardCount) << ")";
   }
   cout << endl;
 }

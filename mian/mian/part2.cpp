@@ -16,19 +16,19 @@ void playBlackjack() {
 	playerHand[playercout++] = drawCard(deck, deckIndex);
 	dealerHand[dealerCout++] = drawCard(deck, deckIndex);
 
-	cout << "\n================ Ð‘Ð›Ð­ÐšÐ”Ð–Ð•Ðš ================\n" << endl;
+	cout << "\n================ ÁËÝÊÄÆÅÊ ================\n" << endl;
 
 	while (true) {
-		printHand("Ð˜Ð³Ñ€Ð¾Ðº", playerHand, playercout, false);
-		printHand("Ð”Ð¸Ð»ÐµÑ€", dealerHand, dealerCout, true);
+		printHand("Èãðîê", playerHand, playercout, false);
+		printHand("Äèëåð", dealerHand, dealerCout, true);
 
 		int score = calculateScore(playerHand, playercout);
 		if (score >= 21) {
 			break;
 		}
 
-		cout << "1 - Ð’Ð·ÑÑ‚ÑŒ ÐºÐ²Ñ€Ñ‚Ñƒ, 2 - Ð¥Ð²Ð°Ñ‚Ð¸Ñ‚." << endl;
-		cout << "Ð’Ð°ÑˆÐµ Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ðµ = ";
+		cout << "1 - Âçÿòü êâðòó, 2 - Õâàòèò." << endl;
+		cout << "Âàøå äåéñòâèå = ";
 		string choise;
 		cin >> choise;
 		cout << "\n------------------------------------------\n" << endl;
@@ -39,17 +39,17 @@ void playBlackjack() {
 			break;
 		}
 		else {
-			cout << "Ñ‚Ñ‹ ÐµÐ±ÐµÐ½ÑŒ";
+			cout << "íó íå íó òû ÷¸òî íå òî\n\n\n";
 		}
 	}
 int playerScore = calculateScore(playerHand, playercout);
 if (playerScore > 21) {
-	cout << "ÐŸÐµÑ€ÐµÐ±Ð¾Ñ€! Ð’Ñ‹ Ð¿Ñ€Ð¾Ð¸Ð³Ñ€Ð°Ð»Ð¸." << endl ;
+	cout << "Ïåðåáîð! Âû ïðîèãðàëè." << endl ;
 	cout << "==========================================\n" << endl;
 	return;
 }
 
-cout << "Ð¥Ð¾Ð´ Ð´Ð¸Ð»ÐµÑ€Ð°...\n" << endl;
+cout << "Õîä äèëåðà...\n" << endl;
 while (calculateScore(dealerHand, dealerCout) < 17) {
 	dealerHand[dealerCout++] = drawCard(deck, deckIndex);
 }
@@ -57,21 +57,21 @@ while (calculateScore(dealerHand, dealerCout) < 17) {
 int dealerScore = calculateScore(dealerHand, dealerCout);
 cout << "\n------------------------------------------" << endl;
 
-printHand("Ð”Ð¸Ð»ÐµÑ€", dealerHand, dealerCout, false);
-printHand("Ð˜Ð³Ñ€Ð¾Ðº", playerHand, playercout, false);
+printHand("Äèëåð", dealerHand, dealerCout, false);
+printHand("Èãðîê", playerHand, playercout, false);
 
 if (dealerScore > 21) {
-	cout << "Ð£ Ð´Ð¸Ð»Ð»ÐµÑ€Ð° Ð¿ÐµÑ€ÐµÐ±Ð¾Ñ€! Ð²Ñ‹ Ð¿Ð¾Ð±ÐµÐ´Ð¸Ð»Ð¸!" << endl;
+	cout << "Ó äèëëåðà ïåðåáîð! âû ïîáåäèëè!" << endl;
 }
 else if (playerScore > dealerScore) {
-	cout << "Ð’Ñ‹ Ð¿Ð¾Ð±ÐµÐ´Ð¸Ð»Ð¸!" << endl;
+	cout << "Âû ïîáåäèëè!" << endl;
 }
 else if (dealerScore > playerScore) {
-	cout << "ÐŸÐ¾Ð±ÐµÐ´Ð° Ð´Ð¸Ð»Ð»ÐµÑ€Ð°!" << endl;
+	cout << "Ïîáåäà äèëëåðà!" << endl;
 }
 else
 {
-	cout << "ÐÐ¸Ñ‡ÑŒÑ!";
+	cout << "Íè÷üÿ!";
 	
 }
 
