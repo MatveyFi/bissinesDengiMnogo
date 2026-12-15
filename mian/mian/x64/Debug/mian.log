@@ -1,3 +1,4 @@
-﻿  main.cpp
-D:\лабы\основы програмной инженерии\проект\mian\mian\main.cpp(24,14): warning C4244: аргумент: преобразование "time_t" в "unsigned int", возможна потеря данных
+﻿  deck.cpp
+  part2.cpp
+  Создание кода...
   mian.vcxproj -> D:\лабы\основы програмной инженерии\проект\mian\x64\Debug\mian.exe

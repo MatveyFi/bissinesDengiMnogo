@@ -141,13 +141,18 @@
   <ItemGroup>
     <ClCompile Include="deck.cpp" />
     <ClCompile Include="drill.cpp" />
+    <ClCompile Include="game.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="part2.cpp" />
+    <ClCompile Include="rule.cpp" />
+    <ClCompile Include="Russian Roulette.cpp" />
+    <ClCompile Include="shop.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="blackjack.h" />
     <ClInclude Include="deck.h" />
     <ClInclude Include="drill.h" />
+    <ClInclude Include="game.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
