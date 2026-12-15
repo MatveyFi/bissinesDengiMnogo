@@ -31,7 +31,7 @@
 
 1. Склонируйте репозиторий на свой компьютер:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/MatveyFi/bissinesDengiMnogo
    ```
 2. Откройте файл решения (`.sln`) или папку проекта в **Visual Studio**.
 3. Выберите конфигурацию **Debug / Release** (`x64` или `x86`) и нажмите **Ctrl + F5** (Запуск без отладки).
