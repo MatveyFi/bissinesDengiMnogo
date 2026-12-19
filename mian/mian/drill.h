@@ -1,4 +1,3 @@
 #pragma once
 
-int drill();
-
+int drill(double& balance);

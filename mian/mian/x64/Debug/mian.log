@@ -1,4 +1,18 @@
 ﻿  deck.cpp
+  drill.cpp
+D:\лабы\основы програмной инженерии\проект\mian\mian\drill.cpp(61,13): warning C4244: инициализация: преобразование "double" в "float", возможна потеря данных
+D:\лабы\основы програмной инженерии\проект\mian\mian\drill.cpp(62,26): warning C4305: return: усечение из "double" в "float"
+D:\лабы\основы програмной инженерии\проект\mian\mian\drill.cpp(114,34): warning C4305: =: усечение из "double" в "float"
+D:\лабы\основы програмной инженерии\проект\mian\mian\drill.cpp(140,42): warning C4244: +=: преобразование "double" в "float", возможна потеря данных
+D:\лабы\основы програмной инженерии\проект\mian\mian\drill.cpp(207,34): warning C4305: =: усечение из "double" в "float"
+  game.cpp
+D:\лабы\основы програмной инженерии\проект\mian\mian\game.cpp(17,14): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+  main.cpp
   part2.cpp
+  rule.cpp
+  Russian Roulette.cpp
+D:\лабы\основы програмной инженерии\проект\mian\mian\Russian Roulette.cpp(9,14): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+  shop.cpp
+D:\лабы\основы програмной инженерии\проект\mian\mian\shop.cpp(8,14): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
   Создание кода...
   mian.vcxproj -> D:\лабы\основы програмной инженерии\проект\mian\x64\Debug\mian.exe

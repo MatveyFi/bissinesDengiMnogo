@@ -1,2 +1,2 @@
 #pragma once
-void playBlackjack();
+void playBlackjack(double& balance);

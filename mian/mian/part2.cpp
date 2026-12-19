@@ -1,9 +1,21 @@
-#include"blackjack.h"
-#include"deck.h"
-#include<iostream>
+#include "blackjack.h"
+#include "deck.h"
+#include <iostream>
 using namespace std;
 
-void playBlackjack() {
+void playBlackjack(double& balance) {
+	double bet = 0;
+	cout << "\n================ Ð‘Ð›Ð­ÐšÐ”Ð–Ð•Ðš ================\n" << endl;
+	cout << "Ð’Ð°Ñˆ Ð±Ð°Ð»Ð°Ð½Ñ: " << balance << "\nÐ’Ð²ÐµÐ´Ð¸Ñ‚Ðµ ÑÑ‚Ð°Ð²ÐºÑƒ: ";
+	while (true) {
+		cin >> bet;
+		if (bet > 0 && bet <= balance) {
+			break;
+		}
+		cout << "ÐÐµÐ²ÐµÑ€Ð½Ð°Ñ ÑÑ‚Ð°Ð²ÐºÐ°! Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ ÑÑƒÐ¼Ð¼Ñƒ Ð¾Ñ‚ 1 Ð´Ð¾ " << balance << ": ";
+	}
+	balance -= bet;
+
 	Card deck[52];
 	int deckIndex = 0;
 	Card playerHand[12];
@@ -16,19 +28,17 @@ void playBlackjack() {
 	playerHand[playercout++] = drawCard(deck, deckIndex);
 	dealerHand[dealerCout++] = drawCard(deck, deckIndex);
 
-	cout << "\n================ ÁËÝÊÄÆÅÊ ================\n" << endl;
-
 	while (true) {
-		printHand("Èãðîê", playerHand, playercout, false);
-		printHand("Äèëåð", dealerHand, dealerCout, true);
+		printHand("Ð˜Ð³Ñ€Ð¾Ðº", playerHand, playercout, false);
+		printHand("Ð”Ð¸Ð»ÐµÑ€", dealerHand, dealerCout, true);
 
 		int score = calculateScore(playerHand, playercout);
 		if (score >= 21) {
 			break;
 		}
 
-		cout << "1 - Âçÿòü êâðòó, 2 - Õâàòèò." << endl;
-		cout << "Âàøå äåéñòâèå = ";
+		cout << "1 - Ð’Ð·ÑÑ‚ÑŒ ÐºÐ°Ñ€Ñ‚Ñƒ, 2 - Ð¥Ð²Ð°Ñ‚Ð¸Ñ‚." << endl;
+		cout << "Ð’Ð°ÑˆÐµ Ð´ÐµÐ¹ÑÑ‚Ð²Ð¸Ðµ = ";
 		string choise;
 		cin >> choise;
 		cout << "\n------------------------------------------\n" << endl;
@@ -39,41 +49,45 @@ void playBlackjack() {
 			break;
 		}
 		else {
-			cout << "íó íå íó òû ÷¸òî íå òî\n\n\n";
+			cout << "Ð½Ñƒ Ð½Ðµ Ð½Ñƒ Ñ‚Ñ‹ Ñ‡Ñ‘Ñ‚Ð¾ Ð½Ðµ Ñ‚Ð¾\n\n\n";
 		}
 	}
-int playerScore = calculateScore(playerHand, playercout);
-if (playerScore > 21) {
-	cout << "Ïåðåáîð! Âû ïðîèãðàëè." << endl ;
+
+	int playerScore = calculateScore(playerHand, playercout);
+	if (playerScore > 21) {
+		cout << "ÐŸÐµÑ€ÐµÐ±Ð¾Ñ€! Ð’Ñ‹ Ð¿Ñ€Ð¾Ð¸Ð³Ñ€Ð°Ð»Ð¸ " << bet << " Ð¼Ð¾Ð½ÐµÑ‚." << endl;
+		cout << "==========================================\n" << endl;
+		return;
+	}
+
+	cout << "Ð¥Ð¾Ð´ Ð´Ð¸Ð»ÐµÑ€Ð°...\n" << endl;
+	while (calculateScore(dealerHand, dealerCout) < 17) {
+		dealerHand[dealerCout++] = drawCard(deck, deckIndex);
+	}
+
+	int dealerScore = calculateScore(dealerHand, dealerCout);
+	cout << "\n------------------------------------------" << endl;
+
+	printHand("Ð”Ð¸Ð»ÐµÑ€", dealerHand, dealerCout, false);
+	printHand("Ð˜Ð³Ñ€Ð¾Ðº", playerHand, playercout, false);
+
+	if (dealerScore > 21) {
+		double win = bet * 2;
+		balance += win;
+		cout << "Ð£ Ð´Ð¸Ð»ÐµÑ€Ð° Ð¿ÐµÑ€ÐµÐ±Ð¾Ñ€! Ð’Ñ‹ Ð¿Ð¾Ð±ÐµÐ´Ð¸Ð»Ð¸! Ð’Ñ‹Ð¸Ð³Ñ€Ñ‹Ñˆ: +" << win << " Ð¼Ð¾Ð½ÐµÑ‚." << endl;
+	}
+	else if (playerScore > dealerScore) {
+		double win = bet * 2;
+		balance += win;
+		cout << "Ð’Ñ‹ Ð¿Ð¾Ð±ÐµÐ´Ð¸Ð»Ð¸! Ð’Ñ‹Ð¸Ð³Ñ€Ñ‹Ñˆ: +" << win << " Ð¼Ð¾Ð½ÐµÑ‚." << endl;
+	}
+	else if (dealerScore > playerScore) {
+		cout << "ÐŸÐ¾Ð±ÐµÐ´Ð° Ð´Ð¸Ð»ÐµÑ€Ð°! Ð’Ñ‹ Ð¿Ð¾Ñ‚ÐµÑ€ÑÐ»Ð¸ ÑÑ‚Ð°Ð²ÐºÑƒ." << endl;
+	}
+	else {
+		balance += bet;
+		cout << "ÐÐ¸Ñ‡ÑŒÑ! Ð¡Ñ‚Ð°Ð²ÐºÐ° Ð²Ð¾Ð·Ð²Ñ€Ð°Ñ‰ÐµÐ½Ð°." << endl;
+	}
+
 	cout << "==========================================\n" << endl;
-	return;
-}
-
-cout << "Õîä äèëåðà...\n" << endl;
-while (calculateScore(dealerHand, dealerCout) < 17) {
-	dealerHand[dealerCout++] = drawCard(deck, deckIndex);
-}
-
-int dealerScore = calculateScore(dealerHand, dealerCout);
-cout << "\n------------------------------------------" << endl;
-
-printHand("Äèëåð", dealerHand, dealerCout, false);
-printHand("Èãðîê", playerHand, playercout, false);
-
-if (dealerScore > 21) {
-	cout << "Ó äèëëåðà ïåðåáîð! âû ïîáåäèëè!" << endl;
-}
-else if (playerScore > dealerScore) {
-	cout << "Âû ïîáåäèëè!" << endl;
-}
-else if (dealerScore > playerScore) {
-	cout << "Ïîáåäà äèëëåðà!" << endl;
-}
-else
-{
-	cout << "Íè÷üÿ!";
-	
-}
-
-cout << "==========================================\n" << endl;
 }

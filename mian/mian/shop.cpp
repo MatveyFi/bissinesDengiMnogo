@@ -1,10 +1,10 @@
-#include "game.h"
+Ôªø#include "game.h"
 #include <iostream>
 #include <conio.h> 
 #include <string>
 using namespace std;
 
-void coutShop(const string menu, int consoleWidth = 120) {  //ŒÚÒÚÛÔ˚
+void coutShop(const string menu, int consoleWidth = 120) {  //–û—Ç—Å—Ç—É–ø—ã
 	int padding = (consoleWidth - menu.length()) / 2;
 	if (padding > 0) {
 		cout << string(padding, ' ');
@@ -17,7 +17,7 @@ void shopGame(double& balance, double& multiplier, int& roundNumber,int& osechka
 	int priceRengen = 350;
 	int priceHelmet = 2000;
 
-	if (roundNumber > 4) {                           // ÷ÂÌ˚ ‡ÒÚÛÚ c 5 ‡ÛÌ‰‡
+	if (roundNumber > 4) {                           // –¶–µ–Ω—ã —Ä–∞—Å—Ç—É—Ç c 5 —Ä–∞—É–Ω–¥–∞
 		priceOsechka += (roundNumber - 4) * 100;
 		priceRengen += (roundNumber - 4) * 150;
 		priceHelmet += (roundNumber - 4) * 1000;
@@ -25,81 +25,81 @@ void shopGame(double& balance, double& multiplier, int& roundNumber,int& osechka
 	int key;
 	while (true) {
 		system("cls");
-		cout << "¡‡Î‡ÌÒ: " << balance << " | " << "ÃÌÓÊËÚÂÎ¸: " << multiplier << "x\n";
-		coutShop("=== ÿ”À≈–— »… Ã¿√¿«»Õ ===");
+		cout << "–ë–∞–ª–∞–Ω—Å: " << balance << " | " << "–ú–Ω–æ–∂–∏—Ç–µ–ª—å: " << multiplier << "x\n";
+		coutShop("=== –®–£–õ–ï–†–°–ö–ò–ô –ú–ê–ì–ê–ó–ò–ù ===");
 		cout << string(2, '\n');
-		coutShop("ŒÒÂ˜Í‡ (1) - " + to_string(priceOsechka) + " ÏÓÌÂÚ");
+		coutShop("–û—Å–µ—á–∫–∞ (1) - " + to_string(priceOsechka) + " –º–æ–Ω–µ—Ç");
 		cout << string(2, '\n');
-		coutShop("–ÂÌÚ„ÂÌ (2) - " + to_string(priceRengen) + " ÏÓÌÂÚ");
+		coutShop("–†–µ–Ω—Ç–≥–µ–Ω (2) - " + to_string(priceRengen) + " –º–æ–Ω–µ—Ç");
 		cout << string(2, '\n');
 		if (helmet == false) {
-			coutShop("«‡˘ËÚÌ˚È ¯ÎÂÏ (3) - " + to_string(priceHelmet) + " ÏÓÌÂÚ");
+			coutShop("–ó–∞—â–∏—Ç–Ω—ã–π —à–ª–µ–º (3) - " + to_string(priceHelmet) + " –º–æ–Ω–µ—Ç");
 		}
 		else {
-			coutShop(" «‡˘ËÚÌ˚È ¯ÎÂÏ (3) -  ”œÀ≈ÕŒ");
+			coutShop(" –ó–∞—â–∏—Ç–Ω—ã–π —à–ª–µ–º (3) - –ö–£–ü–õ–ï–ù–û");
 		}
 		cout << string(2, '\n');
-		if (basemultiplier == 1.3) {                              //œÓÍ‡˜Í‡ ÏÌÓÊËÚÂÎˇ
-			coutShop("ÃÌÓÊËÚÂÎ¸ 1.5x (4) - 400 ÏÓÌÂÚ");
+		if (basemultiplier == 1.3) {                              //–ü—Ä–æ–∫–∞—á–∫–∞ –º–Ω–æ–∂–∏—Ç–µ–ª—è
+			coutShop("–ú–Ω–æ–∂–∏—Ç–µ–ª—å 1.5x (4) - 400 –º–æ–Ω–µ—Ç");
 		}
 		else if (basemultiplier == 1.5) {
-			coutShop("ÃÌÓÊËÚÂÎ¸ 1.7x (4) - 1500 ÏÓÌÂÚ");
+			coutShop("–ú–Ω–æ–∂–∏—Ç–µ–ª—å 1.7x (4) - 1500 –º–æ–Ω–µ—Ç");
 		}
 		else {
-			coutShop("ÃÌÓÊËÚÂÎ¸ (4) -  ”œÀ≈ÕŒ");
+			coutShop("–ú–Ω–æ–∂–∏—Ç–µ–ª—å (4) - –ö–£–ü–õ–ï–ù–û");
 		}
 		key = _getch();
-		if (key == 49) {                  //ŒÒÂ˜Í‡
+		if (key == 49) {                  //–û—Å–µ—á–∫–∞
 			if (balance >= priceOsechka) {
 				balance -= priceOsechka;
 				osechka++;
-				cout << "¬˚ ÍÛÔËÎË ŒÒÂ˜ÍÛ! ¬ ËÌ‚ÂÌÚ‡Â: " << osechka;
+				cout << "–í—ã –∫—É–ø–∏–ª–∏ –û—Å–µ—á–∫—É! –í –∏–Ω–≤–µ–Ω—Ç–∞—Ä–µ: " << osechka;
 			}
 			else {
-				cout << "ÕÂ‰ÓÒÚ‡ÚÓ˜ÌÓ ÒÂ‰ÒÚ‚";
+				cout << "–ù–µ–¥–æ—Å—Ç–∞—Ç–æ—á–Ω–æ —Å—Ä–µ–¥—Å—Ç–≤";
 			}
 			_getch();
 		}
 
-		if (key == 50) {                  //–ÂÌÚ„ÂÌ
+		if (key == 50) {                  //–†–µ–Ω—Ç–≥–µ–Ω
 				if (balance >= priceRengen) {
 					balance -= priceRengen;
 					rengen++;
-					cout << "¬˚ ÍÛÔËÎË –ÂÌÚ„ÂÌ! ¬ ËÌ‚ÂÌÚ‡Â: " << rengen;
+					cout << "–í—ã –∫—É–ø–∏–ª–∏ –†–µ–Ω—Ç–≥–µ–Ω! –í –∏–Ω–≤–µ–Ω—Ç–∞—Ä–µ: " << rengen;
 				}
 				else {
-					cout << "ÕÂ‰ÓÒÚ‡ÚÓ˜ÌÓ ÒÂ‰ÒÚ‚";
+					cout << "–ù–µ–¥–æ—Å—Ç–∞—Ç–æ—á–Ω–æ —Å—Ä–µ–¥—Å—Ç–≤";
 				}
 				_getch();
 		}
-		if (key == 51) {                          // «‡˘ËÚÌ˚È ¯ÎÂÏ
+		if (key == 51) {                          // –ó–∞—â–∏—Ç–Ω—ã–π —à–ª–µ–º
 			if (helmet == false) {
 				if (balance >= priceHelmet) {
 					balance -= priceHelmet;
 					helmet = true;
-					cout << "¬˚ ÍÛÔËÎË «‡˘ËÚÌ˚È ¯ÎÂÏ!";
+					cout << "–í—ã –∫—É–ø–∏–ª–∏ –ó–∞—â–∏—Ç–Ω—ã–π —à–ª–µ–º!";
 				}
 				else {
-					cout << "ÕÂ‰ÓÒÚ‡ÚÓ˜ÌÓ ÒÂ‰ÒÚ‚";
+					cout << "–ù–µ–¥–æ—Å—Ç–∞—Ç–æ—á–Ω–æ —Å—Ä–µ–¥—Å—Ç–≤";
 				}
 			}
 			else {
-				cout << "ÿÎÂÏ ÛÊÂ ÍÛÔÎÂÌ!";
+				cout << "–®–ª–µ–º —É–∂–µ –∫—É–ø–ª–µ–Ω!";
 			}
 			_getch();
 		}
 
 
-		if (key == 52) {                   // ÃÌÓÊËÚÂÎ¸
+		if (key == 52) {                   // –ú–Ω–æ–∂–∏—Ç–µ–ª—å
 			if (basemultiplier == 1.3) {
 				if (balance >= 400) {
 					balance -= 400;
 					basemultiplier = 1.5;
 					multiplier = basemultiplier;
-					cout << "¬˚ ÍÛÔËÎË ÏÌÓÊËÚÂÎ¸ 1.5x!\n";
+					cout << "–í—ã –∫—É–ø–∏–ª–∏ –º–Ω–æ–∂–∏—Ç–µ–ª—å 1.5x!\n";
 				}
 				else {
-					cout << "ÕÂ‰ÓÒÚ‡ÚÓ˜ÌÓ ÒÂ‰ÒÚ‚";
+					cout << "–ù–µ–¥–æ—Å—Ç–∞—Ç–æ—á–Ω–æ —Å—Ä–µ–¥—Å—Ç–≤";
 				}
 				_getch();
 			}
@@ -108,15 +108,15 @@ void shopGame(double& balance, double& multiplier, int& roundNumber,int& osechka
 					balance -= 1500;
 					basemultiplier = 1.7;
 					multiplier = basemultiplier;
-					cout << "¬˚ ÍÛÔËÎË ÏÌÓÊËÚÂÎ¸ 1.7x!\n";
+					cout << "–í—ã –∫—É–ø–∏–ª–∏ –º–Ω–æ–∂–∏—Ç–µ–ª—å 1.7x!\n";
 				}
 				else {
-					cout << "ÕÂ‰ÓÒÚ‡ÚÓ˜ÌÓ ÒÂ‰ÒÚ‚";
+					cout << "–ù–µ–¥–æ—Å—Ç–∞—Ç–æ—á–Ω–æ —Å—Ä–µ–¥—Å—Ç–≤";
 				}
 				_getch();
 			}
 			else { 
-				cout << "Ã‡ÍÒËÏ‡Î¸Ì˚È ÏÌÓÊËÚÂÎ¸ ÛÊÂ ÍÛÔÎÂÌ!";
+				cout << "–ú–∞–∫—Å–∏–º–∞–ª—å–Ω—ã–π –º–Ω–æ–∂–∏—Ç–µ–ª—å —É–∂–µ –∫—É–ø–ª–µ–Ω!";
 				_getch();
 			}
 		}

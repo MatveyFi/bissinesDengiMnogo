@@ -1,10 +1,11 @@
 #include <iostream>
 #include <stdlib.h>
 #include <conio.h>
+#include <windows.h>
 #include "game.h"
 using namespace std;
 
-void coutMenu(const string menu, int consoleWidth = 120) {  //Îòñòóïû
+void coutMenu(const string menu, int consoleWidth = 120) {
 	int padding = (consoleWidth - menu.length()) / 2;
 	if (padding > 0) {
 		cout << string(padding, ' ');
@@ -12,56 +13,66 @@ void coutMenu(const string menu, int consoleWidth = 120) {  //Îòñòóïû
 	cout << menu << endl;
 }
 
-void russianRoulette() {
-	double balance = 125, multiplier, basemultiplier = 1.3;
+void russianRoulette(double& balance) {
+	double multiplier = 1.3, basemultiplier = 1.3;
 	int roundNumber = 1, osechka = 0, rengen = 0;
 	bool ActiveGame = false, helmet = false;
-	srand(time(NULL));
 	while (true) {
 		system("cls");
-		if (!ActiveGame) {                 //Ìåíþ
-			coutMenu("=== ÄÎÁÐÎ ÏÎÆÀËÎÂÀÒÜ Â ÐÓÑÑÊÓÞ ÐÓËÅÒÊÓ ===");
+		cout << "ÐžÐ±Ñ‰Ð¸Ð¹ Ð±Ð°Ð»Ð°Ð½Ñ: " << balance << endl;
+		if (!ActiveGame) {
+			coutMenu("=== Ð”ÐžÐ‘Ð Ðž ÐŸÐžÐ–ÐÐ›ÐžÐ’ÐÐ¢Ð¬ Ð’ Ð Ð£Ð¡Ð¡ÐšÐ£Ð® Ð Ð£Ð›Ð•Ð¢ÐšÐ£ ===");
 			cout << string(3, '\n');
-			coutMenu("×ÒÎÁÛ ÈÑÏÛÒÀÒÜ ÓÄÀ×Ó ÍÀÆÌÈÒÅ ENTER");
+			coutMenu("Ð§Ð¢ÐžÐ‘Ð« Ð˜Ð¡ÐŸÐ«Ð¢ÐÐ¢Ð¬ Ð£Ð”ÐÐ§Ð£ ÐÐÐ–ÐœÐ˜Ð¢Ð• ENTER");
 			cout << string(3, '\n');
-			coutMenu("ÏÐÀÂÈËÀ ÈÃÐÛ (R)");
+			coutMenu("ÐŸÐ ÐÐ’Ð˜Ð›Ð Ð˜Ð“Ð Ð« (R)");
 			cout << string(3, '\n');
-			coutMenu("ÂÛÕÎÄ (Esc)");
+			coutMenu("Ð’Ð«Ð¥ÐžÐ” (Esc)");
 			cout << string(15, '\n');
-			coutMenu("Èãðà ðàáîàòåò òîëüêî íà àíãëèéñêîé ðàñêëàäêå EN");
+			coutMenu("Ð˜Ð³Ñ€Ð° Ñ€Ð°Ð±Ð¾Ñ‚Ð°ÐµÑ‚ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ð½Ð° Ð°Ð½Ð³Ð»Ð¸Ð¹ÑÐºÐ¾Ð¹ Ñ€Ð°ÑÐºÐ»Ð°Ð´ÐºÐµ EN");
 		}
-		else {                      //Ìåíþ âî âðåìÿ èãðû
-			cout << "Áàëàíñ: " << balance << " | " << "Ìíîæèòåëü: " << multiplier << "x" << endl;
-			coutMenu("=== ÏÐÎÄÎËÆÈÒÜ ÈÃÐÓ ===");
+		else {
+			cout << "Ð‘Ð°Ð»Ð°Ð½Ñ: " << balance << " | " << "ÐœÐ½Ð¾Ð¶Ð¸Ñ‚ÐµÐ»ÑŒ: " << multiplier << "x" << endl;
+			coutMenu("=== ÐŸÐ ÐžÐ”ÐžÐ›Ð–Ð˜Ð¢Ð¬ Ð˜Ð“Ð Ð£ (Enter) ===");
 			cout << string(3, '\n');
-			coutMenu("ØÓËÅÐÑÊÈÉ ÌÀÃÀÇÈÍ (S)");
+			coutMenu("Ð¨Ð£Ð›Ð•Ð Ð¡ÐšÐ˜Ð™ ÐœÐÐ“ÐÐ—Ð˜Ð (S)");
+			cout << string(3, '\n');
+			coutMenu("Ð’Ð«Ð¥ÐžÐ” Ð’ Ð“Ð›ÐÐ’ÐÐžÐ• ÐœÐ•ÐÐ® (Esc)");
 		}
 		int key = _getch();
-		if (!ActiveGame) {   //Ñòàðò èãðû
+		if (!ActiveGame) {
 			if (key == 13) {
-				balance = 125, multiplier = 1.3, basemultiplier = 1.3;
+				if (balance <= 0) {
+					system("cls");
+					coutMenu("=== ÐÐ Ð¡Ð§Ð•Ð¢Ð£ 0 ÐœÐžÐÐ•Ð¢ ===");
+					Sleep(1500);
+					continue;
+				}
+				multiplier = 1.3, basemultiplier = 1.3;
 				roundNumber = 1;
 				ActiveGame = true;
 				startGame(balance, multiplier, roundNumber, ActiveGame, osechka, basemultiplier, rengen, helmet);
 			}
-			else if (key == 'R' || key == 'r' || key == 'Ê' || key == 'ê') {  //Ïðàâèëà
+			else if (key == 'R' || key == 'r' || key == 'Ðš' || key == 'Ðº') {
 				ruleGame();
 			}
-			else if (key == 27) {   //Âûõîä
+			else if (key == 27) {
 				break;
 			}
 		}
 		else {
-			if (key == 13) {   //Ïðîäîëæèòü èãðó
+			if (key == 13) {
 				startGame(balance, multiplier, roundNumber, ActiveGame, osechka, basemultiplier, rengen, helmet);
 			}
-			else if (key == 'S' || key == 's' || key == 'Û' || key == 'û') {  //Øóëåðñêèé ìàãàçèí
+			else if (key == 'S' || key == 's' || key == 'Ð«' || key == 'Ñ‹') {
 				shopGame(balance, multiplier, roundNumber ,osechka, basemultiplier, rengen, helmet);
 			}
-			else if (key == 27) {   //Âûõîä
+			else if (key == 27) {
 				break;
 			}
 		}
 	}
+	SetConsoleCP(65001);
+	SetConsoleOutputCP(65001);
 	return;
 }

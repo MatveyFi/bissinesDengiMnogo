@@ -1,12 +1,12 @@
-#include "deck.h"
+п»ї#include "deck.h"
 #include <iostream>
 #include <string>
 
 using namespace std;
 
 void createDeck(Card deck[]) {
-  string mast[] = { "Черви", "Бубны", "Крести", "Пики" };
-  string ranks[] = { "2", "3", "4", "5", "6", "7", "8", "9", "10", "Валет", "Дама", "Король", "Туз" };
+  string mast[] = { "Р§РµСЂРІРё", "Р‘СѓР±РЅС‹", "РљСЂРµСЃС‚Рё", "РџРёРєРё" };
+  string ranks[] = { "2", "3", "4", "5", "6", "7", "8", "9", "10", "Р’Р°Р»РµС‚", "Р”Р°РјР°", "РљРѕСЂРѕР»СЊ", "РўСѓР·" };
   int values[] =    { 2,   3,   4,   5,   6,   7,   8,   9,   10,    10,      10,     10,      11 };
 
   int index = 0;
@@ -34,7 +34,7 @@ int calculateScore(Card hand[], int CardCount) {
 
   for (int i = 0; i < CardCount; i++) {
     score += hand[i].value;
-    if (hand[i].rank == "Туз")
+    if (hand[i].rank == "РўСѓР·")
       aces++;
   }
 
@@ -58,7 +58,7 @@ void printHand(string owner, Card hand[], int cardCount, bool hideFirst) {
 
   for (int i = 0; i < cardCount; i++) {
     if (i == 0 && hideFirst) {
-      cout << "[Скрытая карта] ";
+      cout << "[РЎРєСЂС‹С‚Р°СЏ РєР°СЂС‚Р°] ";
     }
     else {
       cout << "[" << hand[i].rank << " " << hand[i].mast << "] ";
@@ -66,7 +66,7 @@ void printHand(string owner, Card hand[], int cardCount, bool hideFirst) {
   }
 
   if (!hideFirst) {
-    cout << "(Очки: " << calculateScore(hand, cardCount) << ")";
+    cout << "(РћС‡РєРё: " << calculateScore(hand, cardCount) << ")";
   }
   cout << endl;
 }

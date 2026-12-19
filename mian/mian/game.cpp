@@ -6,14 +6,14 @@
 #include <conio.h>
 using namespace std;
 
-void loadDrum(int ruletka[6]) {   //Заполнение барабана 
+void loadDrum(int ruletka[6]) {   //Р—Р°РїРѕР»РЅРµРЅРёРµ Р±Р°СЂР°Р±Р°РЅР° 
 	for (int i = 0; i < 6; i++) {
 		ruletka[i] = 0;
 	}
 	ruletka[rand() % 6] = 1;
 }
 
-void coutGame(const string game, int consoleWidth = 120) {  //Отступы
+void coutGame(const string game, int consoleWidth = 120) {  //РћС‚СЃС‚СѓРїС‹
 	int padding = (consoleWidth - game.length()) / 2;
 	if (padding > 0) {
 		cout << string(padding, ' ');
@@ -21,7 +21,7 @@ void coutGame(const string game, int consoleWidth = 120) {  //Отступы
 	cout << game << endl;
 }
 
-void startGame(double& balance, double& multiplier, int& roundNumber, bool& ActiveGame, int& osechka, double& basemultiplier, int& rengen, bool& helmet) {    //Набор переменных
+void startGame(double& balance, double& multiplier, int& roundNumber, bool& ActiveGame, int& osechka, double& basemultiplier, int& rengen, bool& helmet) {    //РќР°Р±РѕСЂ РїРµСЂРµРјРµРЅРЅС‹С…
 	SetConsoleOutputCP(1251);
 	SetConsoleCP(1251);
 	system("cls");
@@ -31,28 +31,26 @@ void startGame(double& balance, double& multiplier, int& roundNumber, bool& Acti
 	bool live = true;
 	bool percentos = true;
 	
-	if (balance <= 0) {                                         //Проигрыш, если к концу раунда осталось 0 монет
+	if (balance <= 0) {                                         //РџСЂРѕРёРіСЂС‹С€, РµСЃР»Рё Рє РєРѕРЅС†Сѓ СЂР°СѓРЅРґР° РѕСЃС‚Р°Р»РѕСЃСЊ 0 РјРѕРЅРµС‚
 		system("cls");
-		coutGame("=== ВЫ ОБАНКРОТИЛИСЬ! НА СЧЕТУ 0 МОНЕТ ===");
+		coutGame("=== Р’Р« РћР‘РђРќРљР РћРўРР›РРЎР¬! РќРђ РЎР§Р•РўРЈ 0 РњРћРќР•Рў ===");
 		Sleep(2000);
 		ActiveGame = false;
 		return;
 	}
 
-	balance *= 0.8; //Комиссия 20%
-
-	cout << "Баланс: " << balance << " | " << "Множитель: " << multiplier << "x\n\n";
-	cout << "Введите ставку: ";
+	cout << "Р‘Р°Р»Р°РЅСЃ: " << balance << " | " << "РњРЅРѕР¶РёС‚РµР»СЊ: " << multiplier << "x\n\n";
+	cout << "Р’РІРµРґРёС‚Рµ СЃС‚Р°РІРєСѓ: ";
 	do {
 		cin >> bet;
 	} while (bet <= 0 || bet > balance);
 	cout << "\n";
 	balance = balance - bet;
-	cout << "Баланс: " << balance << " | " << "Множитель: " << multiplier << "x\n\n";
+	cout << "Р‘Р°Р»Р°РЅСЃ: " << balance << " | " << "РњРЅРѕР¶РёС‚РµР»СЊ: " << multiplier << "x\n\n";
 	loadDrum(drum);
-	for (int currentSlot = 0; currentSlot < 6 && live; currentSlot++) { //Начало раунда
-		if (rengen > 0) {                                               //Рентген
-			cout << "Использовать рентген: " << rengen << endl;
+	for (int currentSlot = 0; currentSlot < 6 && live; currentSlot++) { //РќР°С‡Р°Р»Рѕ СЂР°СѓРЅРґР°
+		if (rengen > 0) {                                               //Р РµРЅС‚РіРµРЅ
+			cout << "РСЃРїРѕР»СЊР·РѕРІР°С‚СЊ СЂРµРЅС‚РіРµРЅ: " << rengen << endl;
 			do {
 				key = _getch();
 			} while ((rengen <= 0 || key != 50) && key != 13);
@@ -61,19 +59,19 @@ void startGame(double& balance, double& multiplier, int& roundNumber, bool& Acti
 			}
 			if (key == 50) {
 				rengen--;
-				cout << "Рентген использован\n";
+				cout << "Р РµРЅС‚РіРµРЅ РёСЃРїРѕР»СЊР·РѕРІР°РЅ\n";
 				Sleep(500);
 				if (drum[currentSlot] == 0) {
-					cout << "Холостой патрон\n";
-					coutGame("=== Рискнете дальше ===?\n");
+					cout << "РҐРѕР»РѕСЃС‚РѕР№ РїР°С‚СЂРѕРЅ\n";
+					coutGame("=== Р РёСЃРєРЅРµС‚Рµ РґР°Р»СЊС€Рµ ===?\n");
 					key = _getch();
 					if (key == 27) {
 						break;
 					}
 				}
 				else {
-					cout << "Боевой патрон";
-					coutGame("=== Рискнете дальше? ===\n");
+					cout << "Р‘РѕРµРІРѕР№ РїР°С‚СЂРѕРЅ";
+					coutGame("=== Р РёСЃРєРЅРµС‚Рµ РґР°Р»СЊС€Рµ? ===\n");
 					key = _getch();
 					if (key == 27) {
 						break;
@@ -81,10 +79,10 @@ void startGame(double& balance, double& multiplier, int& roundNumber, bool& Acti
 				}
 			}
 		}
-		coutGame("=== БАРАБАН ГОТОВ ===");
-		cout << endl << "Шанс выжить: " << percent << "%\n";
-		if (osechka > 0) {                                              //Осечка (только с магазином)
-			cout << "Использовать осечку: " << osechka << endl;
+		coutGame("=== Р‘РђР РђР‘РђРќ Р“РћРўРћР’ ===");
+		cout << endl << "РЁР°РЅСЃ РІС‹Р¶РёС‚СЊ: " << percent << "%\n";
+		if (osechka > 0) {                                              //РћСЃРµС‡РєР° (С‚РѕР»СЊРєРѕ СЃ РјР°РіР°Р·РёРЅРѕРј)
+			cout << "РСЃРїРѕР»СЊР·РѕРІР°С‚СЊ РѕСЃРµС‡РєСѓ: " << osechka << endl;
 		}
 			do {
 				key = _getch();
@@ -94,17 +92,17 @@ void startGame(double& balance, double& multiplier, int& roundNumber, bool& Acti
 			}
 			if (key == 49) {
 				osechka--;
-				cout << "Осечка использована\n";
+				cout << "РћСЃРµС‡РєР° РёСЃРїРѕР»СЊР·РѕРІР°РЅР°\n";
 				Sleep(1000);
 				if (drum[currentSlot] == 1) {
-					cout << "Выброшен боевой патрон!\n";
+					cout << "Р’С‹Р±СЂРѕС€РµРЅ Р±РѕРµРІРѕР№ РїР°С‚СЂРѕРЅ!\n";
 					percent = 100;
 					if (percent == 100) {
 						percentos = false;
 					}
 				}
 				else {
-					cout << "Выброшен холостой патрон!\n";
+					cout << "Р’С‹Р±СЂРѕС€РµРЅ С…РѕР»РѕСЃС‚РѕР№ РїР°С‚СЂРѕРЅ!\n";
 					percent -= 16.67;
 				}
 				Sleep(1000);
@@ -113,17 +111,17 @@ void startGame(double& balance, double& multiplier, int& roundNumber, bool& Acti
 			if (percentos == true) {
 				percent -= 16.67;
 			}
-		coutGame("=== Прокрутка ===");
+		coutGame("=== РџСЂРѕРєСЂСѓС‚РєР° ===");
 		Sleep(3000);
-		coutGame("=== Выстрел ===");
+		coutGame("=== Р’С‹СЃС‚СЂРµР» ===");
 		Sleep(500);
-			if (drum[currentSlot] == 0) {      //Результат выстрела
-				coutGame("=== УДАЧА НА ВАШЕЙ СТОРОНЕ ===");              //Холостой патрое
+			if (drum[currentSlot] == 0) {      //Р РµР·СѓР»СЊС‚Р°С‚ РІС‹СЃС‚СЂРµР»Р°
+				coutGame("=== РЈР”РђР§Рђ РќРђ Р’РђРЁР•Р™ РЎРўРћР РћРќР• ===");              //РҐРѕР»РѕСЃС‚РѕР№ РїР°С‚СЂРѕРµ
 				bet *= multiplier;
 				multiplier += 0.1;
-				cout << "Баланс: " << balance << " | " << "Множитель: " << multiplier << "x\n\n";
-				cout << "Текущий выигрыш: " << bet << endl;
-				coutGame("=== Рискнете или закончите раунд? ===");  
+				cout << "Р‘Р°Р»Р°РЅСЃ: " << balance << " | " << "РњРЅРѕР¶РёС‚РµР»СЊ: " << multiplier << "x\n\n";
+				cout << "РўРµРєСѓС‰РёР№ РІС‹РёРіСЂС‹С€: " << bet << endl;
+				coutGame("=== Р РёСЃРєРЅРµС‚Рµ РёР»Рё Р·Р°РєРѕРЅС‡РёС‚Рµ СЂР°СѓРЅРґ? ===");  
 				do {
 					key = _getch();
 				} while (key != 13 && key != 27); 
@@ -135,12 +133,12 @@ void startGame(double& balance, double& multiplier, int& roundNumber, bool& Acti
 					return;
 				}
 			}
-			if (drum[currentSlot] == 1) {                  //Боевой патрон
+			if (drum[currentSlot] == 1) {                  //Р‘РѕРµРІРѕР№ РїР°С‚СЂРѕРЅ
 				if (helmet == true) {
 					helmet = false;
-					coutGame("=== ПУЛЯ ЗАСТРЯЛА В ШЛЕМЕ ===");
+					coutGame("=== РџРЈР›РЇ Р—РђРЎРўР РЇР›Рђ Р’ РЁР›Р•РњР• ===");
 					Sleep(500);
-					coutGame("=== Вы потеряли 50% баланса и весь куш ===");
+					coutGame("=== Р’С‹ РїРѕС‚РµСЂСЏР»Рё 50% Р±Р°Р»Р°РЅСЃР° Рё РІРµСЃСЊ РєСѓС€ ===");
 					balance *= 0.5;
 					roundNumber++;
 					multiplier = basemultiplier;
@@ -148,24 +146,24 @@ void startGame(double& balance, double& multiplier, int& roundNumber, bool& Acti
 					return;
 				}
 				else {
-					coutGame("=== ВЫ БЫЛИ УБИТЫ ===");
+					coutGame("=== Р’Р« Р‘Р«Р›Р РЈР‘РРўР« ===");
 					live = false;
 			}
 			}
 		}
-	if (live) {            //Если пережить все 6 выстрелов(только с магазином)
+	if (live) {            //Р•СЃР»Рё РїРµСЂРµР¶РёС‚СЊ РІСЃРµ 6 РІС‹СЃС‚СЂРµР»РѕРІ(С‚РѕР»СЊРєРѕ СЃ РјР°РіР°Р·РёРЅРѕРј)
 		balance += bet;
 		multiplier = basemultiplier;
 		roundNumber++;
 		return;
 	}
 	ActiveGame = false;
-	cout << string(2, '\n');                   //Статистика
-	cout << "Статистика:\n";
-	cout << "Количество прожитых раундов: ";
+	cout << string(2, '\n');                   //РЎС‚Р°С‚РёСЃС‚РёРєР°
+	cout << "РЎС‚Р°С‚РёСЃС‚РёРєР°:\n";
+	cout << "РљРѕР»РёС‡РµСЃС‚РІРѕ РїСЂРѕР¶РёС‚С‹С… СЂР°СѓРЅРґРѕРІ: ";
 	cout << roundNumber - 1 << endl;
-	cout << "Количество денег: ";
+	cout << "РљРѕР»РёС‡РµСЃС‚РІРѕ РґРµРЅРµРі: ";
 	cout << balance << endl;
-	cout << "Нажмите любую клавишу для выхода в меню...";
+	cout << "РќР°Р¶РјРёС‚Рµ Р»СЋР±СѓСЋ РєР»Р°РІРёС€Сѓ РґР»СЏ РІС‹С…РѕРґР° РІ РјРµРЅСЋ...";
 	_getch();
 }

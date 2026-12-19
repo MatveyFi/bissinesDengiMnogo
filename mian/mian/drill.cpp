@@ -56,7 +56,7 @@ string fmt(float v, int p = 2) {
     ss << fixed << setprecision(p) << v;
     return ss.str();
 }
-    
+
 float generateCrashPoint() {
     float r = (rand() % 10000) / 10000.0;
     if (r < 0.07) return 0.9;
@@ -77,21 +77,21 @@ void printArt(const char* const* art, int line, int height, int width, const str
     cout << row << suffix << endl;
 }
 
-int drill() {
-    srand((unsigned)time(0));
-
+int drill(double& balance) {
     float multiplier = 1.0;
     float crashPoint = 0.0;
+    double bet = 0.0;
     bool running = false, crashed = false, won = false;
     int lastDepth = -1;
 
     string lastShownMult = "";
     int linesSinceMult = 0;
 
+    system("cls");
     cout << "====================================================\n";
-    cout << "                DRILL\n";
+    cout << "                DRILL (Баланс: " << balance << ")\n";
     cout << "====================================================\n";
-    cout << " [ENTER] Start   [S] Collect   [Q] Quit\n\n";
+    cout << " [ENTER] Ставка и старт   [S] Забрать   [Q] Выход\n\n";
 
     while (true) {
         if (!running && !crashed && !won) {
@@ -99,6 +99,18 @@ int drill() {
                 char key = _getch();
                 if (key == 'q' || key == 'Q') return 0;
                 if (key == 13) {
+                    if (balance <= 0) {
+                        cout << "\nНедостаточно средств! Нажмите Q для выхода в меню.\n";
+                        continue;
+                    }
+                    cout << "\nВаш баланс: " << balance << " | Введите ставку: ";
+                    while (true) {
+                        cin >> bet;
+                        if (bet > 0 && bet <= balance) break;
+                        cout << "Неверная ставка! Введите от 1 до " << balance << ": ";
+                    }
+                    balance -= bet;
+
                     multiplier = 0.8;
                     crashPoint = generateCrashPoint();
                     running = true;
@@ -107,7 +119,7 @@ int drill() {
                     lastDepth = -1;
                     lastShownMult = "";
                     linesSinceMult = 0;
-                    cout << "\n--- NEW MINE ---\n";
+                    cout << "\n--- NEW MINE (Ставка: " << bet << ") ---\n";
                 }
             }
             this_thread::sleep_for(chrono::milliseconds(30));
@@ -171,12 +183,14 @@ int drill() {
                         string suffix = (i == BROKEN_H - 1) ? "  " + fmt(multiplier) + "x" : "";
                         printArt(BROKEN, i, BROKEN_H, DRILL_W, suffix);
                     }
-                    cout << "\n  >>> DRILL BROKEN at " << fmt(crashPoint) << "x <<<\n";
+                    cout << "\n  >>> DRILL BROKEN at " << fmt(crashPoint) << "x! Баланс: " << balance << " <<<\n";
                 }
                 else {
-                    cout << "  >>> COLLECTED at " << fmt(multiplier) << "x! <<<\n";
+                    double win = bet * multiplier;
+                    balance += win;
+                    cout << "  >>> COLLECTED at " << fmt(multiplier) << "x! Выигрыш: +" << win << " | Баланс: " << balance << " <<<\n";
                 }
-                cout << " ENTER - dig again, Q - quit\n";
+                cout << " ENTER - бурить снова, Q - выход\n";
             }
 
             this_thread::sleep_for(chrono::milliseconds(60));
